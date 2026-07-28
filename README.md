@@ -211,9 +211,17 @@ Example response:
 - `revision_needed` must be a boolean.
 - `solved_date` must use `YYYY-MM-DD` format.
 
-## Resume Bullet
+## Limitations
 
-```txt
-CP Problem Journal REST API | Node.js, Express, REST, JSON
-Built a RESTful backend to track competitive programming practice with CRUD endpoints, validation, filtering, persistent JSON storage, stats APIs, and automated tests.
-```
+- The API uses a flat JSON file as storage, which keeps the project easy to run and inspect but is not meant for high traffic or multiple deployed server instances.
+- File reads and writes are synchronous. That is acceptable for this small learning project, but a production service should use a database and async I/O.
+- There is no authentication yet, so every endpoint is public.
+- List responses are not paginated because the expected dataset is small.
+
+## Next Steps
+
+- Replace JSON file storage with SQLite or PostgreSQL.
+- Add user accounts so each user can track their own practice log.
+- Add pagination and sorting for larger problem lists.
+- Pull solved problem history from the Codeforces API to reduce manual entry.
+- Add a small frontend dashboard for stats and revision tracking.
